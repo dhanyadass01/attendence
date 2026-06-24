@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkSync - Department Attendance Portal</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <span class="sidebar-logo-text">WorkSync</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-target="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" data-target="attendance">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Attendance
+        </a>
+        <a class="nav-item" data-target="activities">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Activities
+        </a>
+        <a class="nav-item" data-target="reports">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Reports
+        </a>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">WA</div>
+        <div class="admin-info">
+          <span class="admin-name">Admin Control</span>
+          <span class="admin-role">Department Head</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <a class="bottom-nav-item active" data-target="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="bottom-nav-item" data-target="attendance">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Attendance</span>
+      </a>
+      <a class="bottom-nav-item" data-target="activities">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Activities</span>
+      </a>
+      <a class="bottom-nav-item" data-target="reports">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Reports</span>
+      </a>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- PANEL 1: DASHBOARD -->
+      <section id="dashboard" class="content-panel active">
+        <!-- WorkSync Profile Bar -->
+        <div class="work-sync-header">
+          <div class="work-sync-profile">
+            <div class="profile-img-circle">
+              <!-- Inline SVG for user avatar, clean illustration -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <span class="profile-app-name">WorkSync</span>
+          </div>
+          <button class="bell-icon-btn" onclick="showToast('Roster and files are fully operational.')">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Attendance History Title with Selector -->
+        <div class="history-section-header">
+          <span class="history-section-title">Attendance History</span>
+          <div class="month-selector-card">
+            <button class="month-arrow-btn" id="btn-month-prev">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <span id="current-month-display">October 2023</span>
+            <button class="month-arrow-btn" id="btn-month-next">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Selector dropdown for the calendar view -->
+        <div class="tracker-select-row">
+          <label for="tracker-student-select">Select Student Tracker:</label>
+          <select id="tracker-student-select" class="tracker-select-control">
+            <!-- Populated via Javascript -->
+          </select>
+        </div>
+
+        <!-- Calendar Card -->
+        <div class="calendar-card">
+          <div class="calendar-grid" id="calendar-grid">
+            <div class="calendar-day-label">S</div>
+            <div class="calendar-day-label">M</div>
+            <div class="calendar-day-label">T</div>
+            <div class="calendar-day-label">W</div>
+            <div class="calendar-day-label">T</div>
+            <div class="calendar-day-label">F</div>
+            <div class="calendar-day-label">S</div>
+            <!-- Calendar cells will be injected by JavaScript -->
+          </div>
+        </div>
+
+
+
+        <!-- Recent Activity timeline -->
+        <span class="timeline-section-title">Recent Activity</span>
+        <div class="timeline-container" id="timeline-container">
+          <!-- Timeline cards will be injected by JavaScript -->
+        </div>
+
+        <!-- Today's Class Overview card -->
+        <div style="margin-top: 2.5rem; margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">Today's Class Strength Summary</h3>
+        </div>
+        <div class="sync-summary-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="sync-summary-card" style="border-left-color: var(--primary);">
+            <span class="sync-summary-label">Total strength</span>
+            <span class="sync-summary-val" id="today-total-students">0</span>
+          </div>
+          <div class="sync-summary-card present">
+            <span class="sync-summary-label">Present</span>
+            <span class="sync-summary-val" id="today-present-count">0</span>
+          </div>
+          <div class="sync-summary-card absent">
+            <span class="sync-summary-label">Absent</span>
+            <span class="sync-summary-val" id="today-absent-count">0</span>
+          </div>
+          <div class="sync-summary-card od">
+            <span class="sync-summary-label">OD</span>
+            <span class="sync-summary-val" id="today-od-count">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: DAILY ATTENDANCE -->
+      <section id="attendance" class="content-panel">
+        <div class="panel-title">
+          <h1>Daily Attendance Entry</h1>
+          <p>Mark daily class register and upload excuse files.</p>
+        </div>
+
+        <div class="control-row">
+          <div class="date-picker-wrapper">
+            <label for="attendance-date">Marking Date:</label>
+            <input type="date" id="attendance-date" class="date-input">
+          </div>
+          <div class="date-picker-wrapper">
+            <label for="attendance-session">Session:</label>
+            <select id="attendance-session" class="date-input" style="padding: 0.5rem 1rem;">
+              <option value="FN">Forenoon (FN)</option>
+              <option value="AN">Afternoon (AN)</option>
+            </select>
+          </div>
+          <div class="search-wrapper">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="attendance-search" class="search-input" placeholder="Search roll number or name...">
+          </div>
+          <button class="btn btn-secondary" id="btn-batch-present">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+            Mark All Present
+          </button>
+          <button class="btn" id="btn-clear-attendance" style="background-color: #ef4444; border-color: #ef4444; color: white;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            Clear Session
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table class="glass-table" id="mark-attendance-table">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Present Days</th>
+                <th>Absent Days</th>
+                <th>Attendance %</th>
+                <th>Remaining Safe Leave</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 3: STUDENT ACTIVITIES -->
+      <section id="activities" class="content-panel">
+        <div class="panel-title">
+          <h1>Student Activities Log</h1>
+          <p>Register external symposiums, sports, and hackathon certificates.</p>
+        </div>
+
+        <div class="activity-layout">
+          <!-- Left student list selector -->
+          <div class="activity-student-list">
+            <div class="search-wrapper" style="margin-bottom: 0.75rem;">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="activities-student-search" class="search-input" placeholder="Search student...">
+            </div>
+            <div class="student-list-title">Registered Students</div>
+            <div id="activity-students-container"></div>
+          </div>
+
+          <!-- Right certificate panel -->
+          <div class="certificates-panel" id="certificates-panel">
+            <div class="panel-empty-state" id="cert-panel-empty">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <h3>No Selected Student</h3>
+              <p>Choose a student from the sidebar to view uploaded certificates.</p>
+            </div>
+            
+            <div class="panel-active-state" id="cert-panel-active" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
+                <div>
+                  <h2 id="cert-student-name" style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);">Student Name</h2>
+                  <p id="cert-student-roll" style="font-size: 0.75rem; color: var(--text-muted);">Roll Number: XXXX</p>
+                </div>
+                <button class="btn btn-primary" id="btn-open-upload-cert">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Upload Certificate
+                </button>
+              </div>
+
+              <div class="certificates-grid" id="certificates-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: WEEKLY REPORT -->
+      <section id="reports" class="content-panel">
+        <div class="panel-title">
+          <h1>Attendance &amp; OD Reports</h1>
+          <p>Generate class reports and individual student PDFs.</p>
+        </div>
+
+        <!-- Individual Student Report Card -->
+        <div style="background: var(--bg-secondary); padding: 1.25rem; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1rem;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <h3 style="font-size:1rem; font-weight:700; color:var(--text-main); margin:0;">Individual Student Report</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:flex-end;">
+            <div class="date-picker-wrapper" style="flex:1; min-width:220px;">
+              <label for="indiv-report-student-select">Select Student:</label>
+              <select id="indiv-report-student-select" class="date-input" style="padding: 0.5rem 1rem;">
+                <option value="">-- Choose a student --</option>
+              </select>
+            </div>
+            <div class="search-wrapper" style="flex:1; min-width:180px;">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="indiv-report-search" class="search-input" placeholder="Search student name or roll...">
+            </div>
+            <button class="btn btn-secondary" id="btn-preview-indiv-report">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Preview Stats
+            </button>
+            <button class="btn btn-primary" id="btn-download-indiv-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+              Download PDF
+            </button>
+          </div>
+          <!-- Preview Stats Panel -->
+          <div id="indiv-report-preview" style="display:none; margin-top:1.2rem; padding:1rem; background:var(--bg-hover); border-radius:12px; border:1px solid var(--border-color);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <div>
+                <div id="indiv-preview-name" style="font-size:1.05rem; font-weight:700; color:var(--text-main);"></div>
+                <div id="indiv-preview-roll" style="font-size:0.75rem; color:var(--text-muted);"></div>
+              </div>
+              <span id="indiv-preview-pct-badge" style="font-size:1.1rem; font-weight:800; padding:0.3rem 0.85rem; border-radius:20px; background:var(--bg-secondary);"></span>
+            </div>
+            <div class="sync-summary-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:0;">
+              <div class="sync-summary-card present">
+                <span class="sync-summary-label">Present Days</span>
+                <span class="sync-summary-val" id="indiv-preview-present">0</span>
+              </div>
+              <div class="sync-summary-card absent">
+                <span class="sync-summary-label">Absent Days</span>
+                <span class="sync-summary-val" id="indiv-preview-absent">0</span>
+              </div>
+              <div class="sync-summary-card od">
+                <span class="sync-summary-label">OD Days</span>
+                <span class="sync-summary-val" id="indiv-preview-od">0</span>
+              </div>
+              <div class="sync-summary-card" style="border-left-color: var(--primary);">
+                <span class="sync-summary-label">Safe Leaves Left</span>
+                <span class="sync-summary-val" id="indiv-preview-safe-leave">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="control-row" style="background: var(--bg-secondary); padding: 1.25rem; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+          <div class="date-picker-wrapper">
+            <label for="report-start-date">From:</label>
+            <input type="date" id="report-start-date" class="date-input">
+          </div>
+          <div class="date-picker-wrapper">
+            <label for="report-end-date">To:</label>
+            <input type="date" id="report-end-date" class="date-input">
+          </div>
+          <button class="btn btn-primary" id="btn-generate-report">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Generate Report
+          </button>
+          
+          <div style="flex-grow: 1;"></div>
+
+          <div style="display: flex; gap: 0.5rem;" id="report-download-buttons">
+            <button class="btn btn-secondary" id="btn-download-excel">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Download Excel
+            </button>
+            <button class="btn btn-secondary" id="btn-download-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Download PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="report-display-area" style="display: none;">
+          <div class="weekly-summary-section">
+            <h3 class="weekly-summary-title">Class Summary Metrics</h3>
+            <div class="sync-summary-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 0;">
+              <div class="sync-summary-card" style="border-left-color: var(--primary);">
+                <span class="sync-summary-label">Total strength</span>
+                <span class="sync-summary-val" id="rep-total-students">0</span>
+              </div>
+              <div class="sync-summary-card present">
+                <span class="sync-summary-label">Presents</span>
+                <span class="sync-summary-val" id="rep-present-days">0</span>
+              </div>
+              <div class="sync-summary-card absent">
+                <span class="sync-summary-label">Absents</span>
+                <span class="sync-summary-val" id="rep-absent-days">0</span>
+              </div>
+              <div class="sync-summary-card od">
+                <span class="sync-summary-label">ODs</span>
+                <span class="sync-summary-val" id="rep-od-days">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Absent Log Table -->
+          <div class="table-container">
+            <div style="padding: 0.85rem 1.25rem; font-weight: 700; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; color: var(--text-main);">
+              Absent Students Log
+            </div>
+            <table class="glass-table" id="report-absents-table">
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Student Name</th>
+                  <th>Date</th>
+                  <th>Reason / Remarks</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- OD Log Table -->
+          <div class="table-container">
+            <div style="padding: 0.85rem 1.25rem; font-weight: 700; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; color: var(--text-main);">
+              On-Duty (OD) Students Log
+            </div>
+            <table class="glass-table" id="report-ods-table">
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Student Name</th>
+                  <th>OD Type</th>
+                  <th>Date</th>
+                  <th>Event Name</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Student-wise Summary Table -->
+          <div class="table-container">
+            <div style="padding: 0.85rem 1.25rem; font-weight: 700; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; color: var(--text-main);">
+              Student-Wise Summary Metrics
+            </div>
+            <table class="glass-table" id="report-summary-table">
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Student Name</th>
+                  <th>Present Days</th>
+                  <th>Absent Days</th>
+                  <th>OD Days</th>
+                  <th>Attendance %</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="report-empty-state" class="panel-empty-state" style="background: var(--bg-secondary); border-radius: 16px; border: 1px solid var(--border-color); height: 280px;">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <h3>No Report Generated</h3>
+          <p>Choose dates above and click "Generate Report" to construct summaries.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- --- MODALS --- -->
+
+  <!-- 1. MARK ABSENT MODAL -->
+  <div class="modal-overlay" id="modal-absent">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Mark Student Absent</h3>
+        <button class="btn-close" onclick="closeModal('modal-absent')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-mark-absent">
+          <input type="hidden" id="absent-student-id">
+          <div class="form-group">
+            <label>Student</label>
+            <div id="absent-student-info" style="padding: 0.65rem; background: var(--bg-hover); border-radius: 8px; font-weight:700;">Student details</div>
+          </div>
+          <div class="form-group">
+            <label for="absent-reason">Reason for Absence *</label>
+            <textarea id="absent-reason" class="form-control" rows="3" placeholder="Enter reason here..." required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-absent')">Cancel</button>
+        <button type="submit" form="form-mark-absent" class="btn btn-primary">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MARK OD MODAL -->
+  <div class="modal-overlay" id="modal-od">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Mark Student On-Duty</h3>
+        <button class="btn-close" onclick="closeModal('modal-od')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-mark-od">
+          <input type="hidden" id="od-student-id">
+          <div class="form-group">
+            <label>Student</label>
+            <div id="od-student-info" style="padding: 0.65rem; background: var(--bg-hover); border-radius: 8px; font-weight:700;">Student details</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label for="od-type">OD Type *</label>
+              <select id="od-type" class="form-control" required>
+                <option value="Inside OD">Inside OD</option>
+                <option value="Outside OD">Outside OD</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="od-event">Event Name *</label>
+              <input type="text" id="od-event" class="form-control" placeholder="e.g. Symposium 2026" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="od-place">Place / Venue *</label>
+            <input type="text" id="od-place" class="form-control" placeholder="e.g. Anna University" required>
+          </div>
+          <div class="form-group">
+            <label>OD Requisition Letter (Mandatory) *</label>
+            <div class="file-upload-zone" id="od-upload-zone">
+              <div class="file-upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <span class="file-upload-text">Drag & drop or <strong>Browse letter</strong></span>
+              <input type="file" id="od-file" class="file-input-hidden" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+            <div class="file-preview-container" id="od-file-preview" style="display: none;"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-od')">Cancel</button>
+        <button type="submit" form="form-mark-od" class="btn btn-primary">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VIEW DETAILS MODAL -->
+  <div class="modal-overlay" id="modal-view-details">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 id="view-details-title">Attendance Log Info</h3>
+        <button class="btn-close" onclick="closeModal('modal-view-details')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="view-details-fields"></div>
+        <div id="view-details-doc-section" style="display: none;">
+          <h4 style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-top: 1rem; margin-bottom: 0.35rem;">Attached Proof Document:</h4>
+          <div class="document-frame-preview" id="view-details-preview-container"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-view-details')">Close Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. UPLOAD CERTIFICATE MODAL -->
+  <div class="modal-overlay" id="modal-upload-cert">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Upload Activity Certificate</h3>
+        <button class="btn-close" onclick="closeModal('modal-upload-cert')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-upload-cert">
+          <div class="form-group">
+            <label for="cert-event-name">Event Name *</label>
+            <input type="text" id="cert-event-name" class="form-control" placeholder="e.g. Web Dev Symposium" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label for="cert-event-cat">Event Category *</label>
+              <select id="cert-event-cat" class="form-control" required>
+                <option value="Sports">Sports</option>
+                <option value="Symposium">Symposium</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Internship">Internship</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cert-event-date">Participation Date *</label>
+              <input type="date" id="cert-event-date" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Certificate File *</label>
+            <div class="file-upload-zone" id="cert-upload-zone">
+              <div class="file-upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <span class="file-upload-text">Drag & drop or <strong>Browse file</strong></span>
+              <input type="file" id="cert-file" class="file-input-hidden" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+            <div class="file-preview-container" id="cert-file-preview" style="display: none;"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-upload-cert')">Cancel</button>
+        <button type="submit" form="form-upload-cert" class="btn btn-primary">Upload Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. OD DOCUMENT UPLOAD MODAL -->
+  <div class="modal-overlay" id="modal-od-upload-doc">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3>Upload OD Supporting Document</h3>
+        <button class="btn-close" onclick="closeModal('modal-od-upload-doc')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-od-upload-doc">
+          <input type="hidden" id="od-doc-student-id">
+          <input type="hidden" id="od-doc-date">
+          <input type="hidden" id="od-doc-session">
+          <div class="form-group">
+            <label>Student</label>
+            <div id="od-doc-student-info" style="padding: 0.65rem; background: var(--bg-hover); border-radius: 8px; font-weight:700;">Student details</div>
+          </div>
+          <div class="form-group">
+            <label>OD Entry Details</label>
+            <div id="od-doc-entry-info" style="padding: 0.65rem; background: var(--bg-hover); border-radius: 8px; font-size:0.85rem; color:var(--text-muted);">Entry details</div>
+          </div>
+          <div class="form-group">
+            <label>Upload Required OD Document *</label>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.5rem;">Upload the OD letter, event proof, or any required document. Once uploaded, the attendance status will automatically be updated to <strong>Present</strong>.</p>
+            <div class="file-upload-zone" id="od-doc-upload-zone">
+              <div class="file-upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <span class="file-upload-text">Drag &amp; drop or <strong>Browse file</strong></span>
+              <input type="file" id="od-doc-file" class="file-input-hidden" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+            <div class="file-preview-container" id="od-doc-file-preview" style="display: none;"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-od-upload-doc')">Cancel</button>
+        <button type="submit" form="form-od-upload-doc" class="btn btn-primary">Upload &amp; Mark Present</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
